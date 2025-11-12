@@ -85,8 +85,8 @@ export default function SubmissionModal({
     if (error) {
       return (
         <div className="text-red-600 text-center p-4 border border-red-300 rounded-lg bg-red-50">
-          <h3 className="text-xl font-bold mb-3">Submission Failed</h3>
-          <p className="font-semibold">Reason:</p>
+          <h3 className="text-xl font-bold mb-3">Error en el Envío</h3>
+          <p className="font-semibold">Motivo:</p>
           <p className="mt-1 text-base">{error}</p>
         </div>
       );
@@ -95,8 +95,8 @@ export default function SubmissionModal({
     if (uploadSuccess) {
       return (
         <div className="text-green-600 text-center">
-          <p className="text-2xl font-bold">🎉 Submission Successful! 🎉</p>
-          <p className="mt-2">Your accommodation has been submitted and is now live.</p>
+          <p className="text-2xl font-bold">🎉 ¡Envío Exitoso! 🎉</p>
+          <p className="mt-2">Tu alojamiento ha sido enviado y ya está activo.</p>
         </div>
       );
     }
@@ -104,7 +104,7 @@ export default function SubmissionModal({
     return (
       <div className="space-y-4 text-black">
         <div className="flex items-center justify-center p-3 bg-gray-50 rounded-lg">
-          <p className="animate-pulse font-semibold text-lg">Uploading and processing... Please wait.</p>
+          <p className="animate-pulse font-semibold text-lg">Subiendo y procesando... Por favor, espera.</p>
         </div>
         <div className="w-full bg-gray-200 rounded-full h-2.5 mt-4">
           <div className="bg-blue-600 h-2.5 rounded-full w-full animate-pulse"></div>
@@ -122,7 +122,7 @@ export default function SubmissionModal({
     <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex justify-center items-center p-4">
       <div className="bg-white rounded-lg shadow-2xl p-6 md:p-8 max-w-md w-full flex flex-col text-center">
         <h2 className="text-2xl font-bold mb-5 text-gray-800">
-          {step === 1 ? (isEditing ? '¿Editar este alojamiento?' : '¿Crear este alojamiento?') : 'Submission Progress'}
+          {step === 1 ? (isEditing ? '¿Editar este alojamiento?' : '¿Crear este alojamiento?') : 'Progreso del Envío'}
         </h2>
         
         <div className="overflow-y-auto flex-grow p-1">
