@@ -8,17 +8,17 @@ interface AvailabilityDisplayProps {
 }
 
 const weekDays: { [key: number]: string } = {
-  0: 'Sunday',
-  1: 'Monday',
-  2: 'Tuesday',
-  3: 'Wednesday',
-  4: 'Thursday',
-  5: 'Friday',
-  6: 'Saturday',
+  0: 'Domingo',
+  1: 'Lunes',
+  2: 'Martes',
+  3: 'Miércoles',
+  4: 'Jueves',
+  5: 'Viernes',
+  6: 'Sábado',
 };
 
 const AvailabilityDisplay: React.FC<AvailabilityDisplayProps> = ({ availabilityRules }) => {
-  const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const daysOfWeek = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
   
   const availabilityMap = new Map<number, boolean>();
   availabilityRules.forEach(rule => {
@@ -31,7 +31,7 @@ const AvailabilityDisplay: React.FC<AvailabilityDisplayProps> = ({ availabilityR
 
   return (
     <div>
-      <h3 className="font-semibold">Availability</h3>
+      <h3 className="font-semibold">Disponibilidad</h3>
       <div className="flex space-x-2 mt-2">
         {daysOfWeek.map((day, index) => {
           const isAvailable = availabilityMap.get(index) ?? true;
@@ -47,7 +47,7 @@ const AvailabilityDisplay: React.FC<AvailabilityDisplayProps> = ({ availabilityR
 
       {specialPriceRules.length > 0 && (
           <div className="mt-4">
-            <h4 className="font-semibold text-lg text-gray-700">Special Prices</h4>
+            <h4 className="font-semibold text-lg text-gray-700">Precios Especiales</h4>
             <ul className="list-disc list-inside mt-2 text-gray-600">
               {specialPriceRules.map(rule => (
                 <li key={rule.dia_semana} className="mb-1">

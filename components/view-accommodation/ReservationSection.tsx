@@ -21,9 +21,9 @@ const ReservationSection: React.FC<ReservationSectionProps> = ({ accommodation, 
   return (
     <div className="lg:col-span-1">
       <div className="text-black mb-4 p-4 border rounded-lg">
-          <h3 className="font-semibold">Stay Policy</h3>
-          <p>Minimum stay: {accommodation.estancia_minima_dias} nights</p>
-          <p>Maximum stay: {accommodation.estancia_maxima_dias} nights</p>
+          <h3 className="font-semibold">Política de Estancia</h3>
+          <p>Estancia mínima: {accommodation.estancia_minima_dias} noches</p>
+          <p>Estancia máxima: {accommodation.estancia_maxima_dias} noches</p>
           <div className="mt-4">
             <AvailabilityDisplay availabilityRules={accommodation.reglas_disponibilidad} />
           </div>
