@@ -102,7 +102,7 @@ export const generatePaymentPDF = async (earning: Earning): Promise<void> => {
     pdf.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
     pdf.text('Alojamiento', 20, yPosition);
     pdf.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    pdf.text(`${earning.noches_reservadas} noches, ${earning.titulo_alojamiento}`, 60, yPosition);
+    pdf.text(`${earning.noches_reservadas+1} noches, ${earning.titulo_alojamiento}`, 60, yPosition);
     yPosition += 12;
 
     pdf.setDrawColor(200, 200, 200);
@@ -147,7 +147,7 @@ export const generatePaymentPDF = async (earning: Earning): Promise<void> => {
     pdf.setFont('helvetica', 'normal');
     
 
-    pdf.text(earning.noches_reservadas.toString(), 20, yPosition);
+    pdf.text((earning.noches_reservadas+1).toString(), 20, yPosition);
     pdf.text('Noches', 50, yPosition);
     pdf.text(`S/. ${parseFloat(earning.ganancias_netas_host).toFixed(2)}`, pageWidth - 20, yPosition, { align: 'right' });
     yPosition += 12;
