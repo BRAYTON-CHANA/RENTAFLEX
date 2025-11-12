@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 import { db } from '@vercel/postgres';
+import { RequestStore } from 'next/dist/server/app-render/work-unit-async-storage.external';
 
+// ✅ CAMBIO: params ahora es una Promise
 export async function DELETE(
     request: Request,
-    { params }: { params: { id: string } } 
+    context: { params: Promise<{ id: string }> } 
 ) {
+    // ✅ CAMBIO: Await params antes de usarlos
+    const params = await context.params;
     const { id } = params;
     const id_usuario = parseInt(id, 10);
 
